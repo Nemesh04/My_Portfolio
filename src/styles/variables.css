@@ -1,0 +1,201 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* =================================
+   DARK THEME (DEFAULT)
+================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* Main Colors */
+  --color-bg: #0B0B0D;
+  --color-section: #141416;
+  --color-card: #1C1C20;
+
+  /* Gold Colors */
+  --color-primary: #C99A45;
+  --color-gold-light: #E8B85B;
+  --color-gold-dark: #9E702B;
+
+  /* Text Colors */
+  --color-text: #F5F1E8;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #71717A;
+
+  /* Borders */
+  --color-border: #303036;
+  --color-border-gold: rgba(201, 154, 69, 0.3);
+
+  /* Gradients */
+  --gradient-gold: linear-gradient(
+    135deg,
+    #C99A45 0%,
+    #E8B85B 50%,
+    #9E702B 100%
+  );
+
+  --gradient-dark: linear-gradient(
+    135deg,
+    #0B0B0D 0%,
+    #141416 100%
+  );
+
+  --gradient-card: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.01)
+  );
+
+  /* Glow Effects */
+  --gold-glow: 0 0 25px rgba(201, 154, 69, 0.18);
+  --gold-glow-strong: 0 0 40px rgba(201, 154, 69, 0.3);
+
+  /* Typography */
+  --font-primary: 'Plus Jakarta Sans', sans-serif;
+  --font-accent: 'Space Grotesk', sans-serif;
+
+  /* Font Sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --heading-xl: clamp(2.5rem, 6vw, 5.5rem);
+  --heading-lg: clamp(2rem, 4vw, 3.5rem);
+  --heading-md: clamp(1.5rem, 3vw, 2.25rem);
+
+  /* Layout */
+  --container-width: 1200px;
+  --section-padding: clamp(70px, 9vw, 120px);
+  --navbar-height: 80px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.25);
+  --shadow-gold: 0 8px 30px rgba(201, 154, 69, 0.15);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.35s ease;
+  --transition-slow: 0.6s ease;
+
+  /* Z-index */
+  --z-base: 1;
+  --z-header: 100;
+  --z-overlay: 500;
+  --z-loader: 1000;
+
+  /* Compatibility Aliases */
+  --bg-primary: var(--color-bg);
+  --bg-secondary: var(--color-section);
+  --bg-card: var(--color-card);
+  --primary-gold: var(--color-primary);
+  --text-primary: var(--color-text);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --border: var(--color-border);
+}
+
+/* =================================
+   LIGHT THEME
+================================= */
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Main Colors */
+  --color-bg: #F8F6F1;
+  --color-section: #EFEBE3;
+  --color-card: #FFFFFF;
+
+  /* Gold Colors */
+  --color-primary: #A8792F;
+  --color-gold-light: #C99A45;
+  --color-gold-dark: #80591F;
+
+  /* Text Colors */
+  --color-text: #191817;
+  --color-text-secondary: #5F5B54;
+  --color-text-muted: #77716A;
+
+  /* Borders */
+  --color-border: #DED8CD;
+  --color-border-gold: rgba(168, 121, 47, 0.35);
+
+  /* Gradients */
+  --gradient-gold: linear-gradient(
+    135deg,
+    #A8792F 0%,
+    #C99A45 50%,
+    #80591F 100%
+  );
+
+  --gradient-dark: linear-gradient(
+    135deg,
+    #F8F6F1 0%,
+    #EFEBE3 100%
+  );
+
+  --gradient-card: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.65)
+  );
+
+  /* Glow Effects */
+  --gold-glow: 0 0 25px rgba(168, 121, 47, 0.12);
+  --gold-glow-strong: 0 0 40px rgba(168, 121, 47, 0.2);
+
+  /* Shadows */
+  --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.07);
+  --shadow-gold: 0 8px 30px rgba(168, 121, 47, 0.12);
+
+  /* Compatibility Aliases */
+  --bg-primary: var(--color-bg);
+  --bg-secondary: var(--color-section);
+  --bg-card: var(--color-card);
+  --primary-gold: var(--color-primary);
+  --text-primary: var(--color-text);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --border: var(--color-border);
+}
+
+/* =================================
+   RESPONSIVE VARIABLES
+================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --navbar-height: 70px;
+    --section-padding: 75px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --navbar-height: 65px;
+    --section-padding: 60px;
+  }
+}

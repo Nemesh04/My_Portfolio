@@ -1,0 +1,70 @@
+
+.scroll-to-top {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  z-index: 90;
+
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--color-border-gold);
+  border-radius: 50%;
+
+  background: var(--gradient-gold);
+  color: #0B0B0D;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+
+  transition:
+    opacity var(--transition-normal),
+    visibility var(--transition-normal),
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.scroll-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-to-top:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Light Theme */
+[data-theme='light'] .scroll-to-top {
+  border-color: rgba(168, 121, 47, 0.4);
+  color: #191817;
+  box-shadow: 0 4px 15px rgba(168, 121, 47, 0.15);
+}
+
+[data-theme='light'] .scroll-to-top:hover {
+  box-shadow: 0 8px 24px rgba(168, 121, 47, 0.25);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .scroll-to-top {
+    right: 20px;
+    bottom: 20px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .scroll-to-top {
+    right: 15px;
+    bottom: 15px;
+  }
+}

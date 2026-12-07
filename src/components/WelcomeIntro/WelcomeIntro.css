@@ -1,0 +1,359 @@
+
+/* ==============================
+   WELCOME INTRO
+================================ */
+
+.welcome-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-bg, #080808);
+  color: var(--color-text, #F5F1E8);
+
+  overflow: hidden;
+  isolation: isolate;
+
+  opacity: 1;
+  transition: opacity 1s ease;
+}
+
+.welcome-exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==============================
+   BACKGROUND LIGHT
+================================ */
+
+.welcome-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 320px;
+  height: 320px;
+
+  top: 50%;
+  left: -150px;
+
+  border-radius: 50%;
+  background: rgba(201, 154, 69, 0.22);
+  filter: blur(100px);
+
+  transform: translateY(-50%);
+  animation: goldenLight 5s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+.welcome-intro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 220px;
+  height: 220px;
+
+  right: -100px;
+  bottom: -100px;
+
+  border-radius: 50%;
+  background: rgba(201, 154, 69, 0.14);
+  filter: blur(85px);
+
+  animation: backgroundGlow 4s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+/* ==============================
+   CONTENT
+================================ */
+
+.welcome-content {
+  position: relative;
+  text-align: center;
+  padding: 30px 20px;
+
+  animation: welcomeReveal 1.2s ease both;
+}
+
+/* WELCOME TO */
+
+.welcome-content p {
+  color: var(--color-primary, #C99A45);
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 8px;
+
+  text-transform: uppercase;
+  margin-bottom: 22px;
+
+  text-shadow: 0 0 15px rgba(201, 154, 69, 0.45);
+}
+
+/* MY PORTFOLIO */
+
+.welcome-content h1 {
+  color: var(--color-text, #F5F1E8);
+
+  font-size: clamp(38px, 7vw, 82px);
+  font-weight: 600;
+  letter-spacing: 4px;
+  line-height: 1.1;
+
+  margin: 0 0 25px;
+
+  text-shadow: 0 0 25px rgba(201, 154, 69, 0.16);
+}
+
+/* GOLD DIVIDER */
+
+.welcome-content h1::after {
+  content: "";
+  display: block;
+
+  width: 65px;
+  height: 2px;
+
+  margin: 22px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #C99A45,
+    #FFE0A0,
+    #C99A45,
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(201, 154, 69, 0.8);
+
+  animation: dividerGlow 2s ease-in-out infinite alternate;
+}
+
+/* ==============================
+   NAME
+================================ */
+
+.welcome-content h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 500;
+  letter-spacing: 7px;
+
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* NEMESH */
+
+.name-first {
+  color: var(--color-text, #F5F1E8);
+  text-shadow: 0 0 15px rgba(160, 160, 160, 0.2);
+}
+
+/* SAHU */
+
+.name-last {
+  color: var(--color-primary, #C99A45);
+
+  text-shadow:
+    0 0 8px rgba(201, 154, 69, 0.65),
+    0 0 22px rgba(201, 154, 69, 0.45),
+    0 0 40px rgba(201, 154, 69, 0.2);
+
+  animation: nameGlow 2.5s ease-in-out infinite alternate;
+}
+
+/* DEVELOPER ROLE */
+
+.welcome-content .welcome-role {
+  display: block;
+
+  color: var(--color-text-secondary, #A1A1AA);
+
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 4px;
+
+  text-transform: uppercase;
+  margin-top: 18px;
+}
+
+/* ==============================
+   SPARKLES
+================================ */
+
+.welcome-content::before,
+.welcome-content::after {
+  content: "✦";
+
+  position: absolute;
+
+  color: #E9BD72;
+  font-size: 15px;
+
+  text-shadow: 0 0 12px #C99A45;
+
+  pointer-events: none;
+  animation: sparkle 2.2s ease-in-out infinite;
+}
+
+.welcome-content::before {
+  top: 5px;
+  left: 8%;
+}
+
+.welcome-content::after {
+  right: 8%;
+  bottom: 5px;
+  animation-delay: 1s;
+}
+
+/* ==============================
+   LIGHT THEME
+================================ */
+
+[data-theme="light"] .welcome-intro {
+  background: var(--color-bg, #F8F6F1);
+  color: #171717;
+}
+
+[data-theme="light"] .welcome-content h1 {
+  color: #171717;
+  text-shadow: 0 0 20px rgba(201, 154, 69, 0.12);
+}
+
+[data-theme="light"] .name-first {
+  color: #171717;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.10);
+}
+
+[data-theme="light"] .welcome-content .welcome-role {
+  color: #666666;
+}
+
+/* ==============================
+   ANIMATIONS
+================================ */
+
+@keyframes welcomeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes goldenLight {
+  from {
+    left: -150px;
+    opacity: 0.4;
+  }
+
+  to {
+    left: calc(100% - 150px);
+    opacity: 0.9;
+  }
+}
+
+@keyframes backgroundGlow {
+  from {
+    transform: scale(0.8);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: scale(1.3);
+    opacity: 0.9;
+  }
+}
+
+@keyframes nameGlow {
+  from {
+    text-shadow: 0 0 8px rgba(201, 154, 69, 0.4);
+  }
+
+  to {
+    text-shadow:
+      0 0 12px rgba(255, 210, 130, 0.8),
+      0 0 28px rgba(201, 154, 69, 0.6);
+  }
+}
+
+@keyframes dividerGlow {
+  from {
+    opacity: 0.6;
+    box-shadow: 0 0 6px rgba(201, 154, 69, 0.4);
+  }
+
+  to {
+    opacity: 1;
+    box-shadow: 0 0 18px rgba(201, 154, 69, 0.9);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.7) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(45deg);
+  }
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 480px) {
+  .welcome-content p {
+    font-size: 10px;
+    letter-spacing: 5px;
+  }
+
+  .welcome-content h1 {
+    letter-spacing: 2px;
+  }
+
+  .welcome-content h2 {
+    letter-spacing: 5px;
+  }
+
+  .welcome-content .welcome-role {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-intro,
+  .welcome-content,
+  .welcome-content::before,
+  .welcome-content::after,
+  .welcome-content h1::after,
+  .name-last,
+  .welcome-intro::before,
+  .welcome-intro::after {
+    animation: none;
+    transition: none;
+  }
+}
