@@ -94,6 +94,17 @@
     box-shadow var(--transition-normal);
 }
 
+/* CLICKABLE LIVE PROJECT CARDS */
+
+.project-card-clickable {
+  cursor: pointer;
+}
+
+.project-card-clickable:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 4px;
+}
+
 .project-card:hover {
   transform: translateY(-5px);
   border-color: var(--color-border-gold);

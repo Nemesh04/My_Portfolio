@@ -120,67 +120,46 @@ const projects = [
       'SQLite3',
       'Razorpay',
     ],
-     image: labourImage,
+    image: labourImage,
     link: null,
     type: 'ongoing',
     label: 'In Development',
     theme: 'labour',
   },
-  
 ];
 
 const filters = ['All', 'Frontend', 'Backend', 'Full Stack'];
 
 const headingVariants = {
-  hidden: {
-    opacity: 0,
-    y: 30,
-  },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.65,
-      staggerChildren: 0.15,
-    },
+    transition: { duration: 0.65, staggerChildren: 0.15 },
   },
 };
 
 const fadeUpVariants = {
-  hidden: {
-    opacity: 0,
-    y: 20,
-  },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.55,
-      ease: 'easeOut',
-    },
+    transition: { duration: 0.55, ease: 'easeOut' },
   },
 };
 
 const projectVariants = {
-  hidden: {
-    opacity: 0,
-    y: 35,
-  },
+  hidden: { opacity: 0, y: 35 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.55,
-      ease: 'easeOut',
-    },
+    transition: { duration: 0.55, ease: 'easeOut' },
   },
   exit: {
     opacity: 0,
     y: 20,
     scale: 0.97,
-    transition: {
-      duration: 0.25,
-    },
+    transition: { duration: 0.25 },
   },
 };
 
@@ -188,7 +167,6 @@ const Projects = () => {
   const [showAll, setShowAll] = useState(false);
   const [activeFilter, setActiveFilter] = useState('All');
 
-  // Filter projects according to selected category
   const filteredProjects =
     activeFilter === 'All'
       ? projects
@@ -196,7 +174,6 @@ const Projects = () => {
           (project) => project.filterCategory === activeFilter
         );
 
-  // Show limited or all filtered projects
   const visibleProjects = showAll
     ? filteredProjects
     : filteredProjects.slice(0, 4);
@@ -206,12 +183,27 @@ const Projects = () => {
     setShowAll(false);
   };
 
+  // Open live project website
+  const handleProjectClick = (project) => {
+    if (!project.link) return;
+
+    window.open(project.link, '_blank', 'noopener,noreferrer');
+  };
+
+  // Keyboard accessibility
+  const handleProjectKeyDown = (event, project) => {
+    if (
+      project.link &&
+      (event.key === 'Enter' || event.key === ' ')
+    ) {
+      event.preventDefault();
+      handleProjectClick(project);
+    }
+  };
+
   return (
     <MotionConfig reducedMotion="user">
-      <section
-        className="projects-section section-padding"
-        id="projects"
-      >
+      <section className="projects-section section-padding" id="projects">
         <div className="container">
 
           {/* SECTION HEADING */}
@@ -272,20 +264,30 @@ const Projects = () => {
 
           {/* PROJECTS GRID */}
 
-          <motion.div
-            className="projects-grid"
-            layout
-          >
+          <motion.div className="projects-grid" layout>
             <AnimatePresence mode="popLayout" initial={false}>
               {visibleProjects.map((project) => (
                 <motion.article
-                  className="project-card"
+                  className={`project-card ${
+                    project.link ? 'project-card-clickable' : ''
+                  }`}
                   key={project.number}
                   layout
                   variants={projectVariants}
                   initial="hidden"
                   animate="visible"
                   exit="exit"
+                  onClick={() => handleProjectClick(project)}
+                  onKeyDown={(event) =>
+                    handleProjectKeyDown(event, project)
+                  }
+                  role={project.link ? 'link' : undefined}
+                  tabIndex={project.link ? 0 : undefined}
+                  aria-label={
+                    project.link
+                      ? `Visit ${project.title} website`
+                      : undefined
+                  }
                   whileHover={{
                     y: -8,
                     borderColor: 'rgba(201, 154, 69, 0.6)',
@@ -303,7 +305,6 @@ const Projects = () => {
                   {/* PROJECT IMAGE */}
 
                   <div className="project-image-wrapper">
-
                     {project.image ? (
                       <motion.img
                         className="project-image"
@@ -331,7 +332,6 @@ const Projects = () => {
                   {/* PROJECT DETAILS */}
 
                   <div className="project-details">
-
                     <div className="project-title-row">
                       <h3>{project.title}</h3>
 
@@ -369,13 +369,13 @@ const Projects = () => {
                     {/* PROJECT ACTIONS */}
 
                     <div className="project-actions">
-
                       {project.link ? (
                         <motion.a
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="project-view-link"
+                          onClick={(event) => event.stopPropagation()}
                           whileHover={{
                             x: 5,
                             color: '#E8B85B',
@@ -395,7 +395,6 @@ const Projects = () => {
                       <span className="project-number">
                         {project.number}
                       </span>
-
                     </div>
                   </div>
                 </motion.article>
@@ -442,9 +441,7 @@ const Projects = () => {
                 {showAll ? 'Show Less' : 'View All Projects'}
 
                 <motion.span
-                  animate={{
-                    rotate: showAll ? 45 : 0,
-                  }}
+                  animate={{ rotate: showAll ? 45 : 0 }}
                   transition={{ duration: 0.25 }}
                 >
                   <ArrowUpRight size={18} />
@@ -457,19 +454,10 @@ const Projects = () => {
 
           <motion.div
             className="projects-cta"
-            initial={{
-              opacity: 0,
-              y: 35,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{
-              duration: 0.65,
-              ease: 'easeOut',
-            }}
+            transition={{ duration: 0.65, ease: 'easeOut' }}
           >
             <span>HAVE A PROJECT IN MIND?</span>
 
